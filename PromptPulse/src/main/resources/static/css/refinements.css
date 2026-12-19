@@ -1,0 +1,266 @@
+/* =====================================================
+   PROMPTPULSE — MERIDIAN UI REFINEMENTS
+   ===================================================== */
+
+
+/* ENGINEER DIRECTORY HEADER */
+
+#engineers .panel-heading {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(200px, 270px)
+        auto;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+#engineers .panel-heading > div:first-child {
+    min-width: 0;
+}
+
+#engineers .panel-heading > .search-field {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+}
+
+#engineers .panel-heading > .mg-add-button {
+    min-height: 46px;
+
+    align-self: center;
+
+    margin: 0;
+}
+
+
+/* SEARCH FIELD */
+
+#engineers .search-field {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-height: 46px;
+
+    padding: 0 14px;
+
+    background: var(--soft);
+
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+
+    transition:
+            background var(--ease),
+            border-color var(--ease),
+            box-shadow var(--ease);
+}
+
+#engineers .search-field .icon {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    color: var(--muted);
+}
+
+#engineers .search-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 10px 0;
+
+    color: var(--ink);
+
+    background: transparent;
+    border: 0;
+
+    font-size: 13px;
+
+    outline: none;
+    box-shadow: none;
+}
+
+#engineers .search-field:focus-within {
+    background: var(--surface);
+
+    border-color: var(--wine);
+
+    box-shadow: 0 0 0 3px #63334412;
+}
+
+#engineers .search-field:focus-within .icon {
+    color: var(--wine);
+}
+
+
+/* =====================================================
+   AI MODEL BRAND LOGOS
+   ===================================================== */
+
+#models .provider-mark {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 66px;
+    height: 66px;
+
+    flex-shrink: 0;
+
+    border-radius: 14px;
+
+    transition:
+            transform 200ms ease,
+            box-shadow 200ms ease;
+}
+
+/* Keep company colors instead of applying
+   the Meridian accent to actual logos. */
+
+#models .provider-mark.pp-brand-logo {
+    background: #ffffff;
+
+    border: 1px solid var(--line);
+
+    box-shadow: 0 3px 10px #30252b08;
+}
+
+#models .provider-mark .pp-provider-image {
+    display: block;
+
+    width: 37px;
+    height: 37px;
+
+    object-fit: contain;
+}
+
+#models .model-card:hover .provider-mark {
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px #30252b10;
+}
+
+
+/* PROVIDER-SPECIFIC BACKGROUNDS */
+
+#models .provider-mark[data-brand="openai"] {
+    background: #ffffff;
+    border-color: #dedbd5;
+}
+
+#models .provider-mark[data-brand="claude"] {
+    background: #fff5eb;
+    border-color: #eedccd;
+}
+
+#models .provider-mark[data-brand="deepseek"] {
+    background: #f1f4ff;
+    border-color: #dbe2f9;
+}
+
+#models .provider-mark[data-brand="gemini"] {
+    background: #ffffff;
+    border-color: #e2e0e7;
+}
+
+#models .provider-mark[data-brand="mistral"] {
+    background: #fff8ed;
+    border-color: #efdfc9;
+}
+
+
+/* Logos inside the engineer assignment dialog */
+
+.mg-model-monogram.pp-brand-logo {
+    background: #ffffff;
+
+    border: 1px solid var(--line);
+
+    border-radius: 7px;
+}
+
+.mg-model-monogram .pp-provider-image {
+    display: block;
+
+    width: 23px;
+    height: 23px;
+
+    object-fit: contain;
+}
+
+
+/* =====================================================
+   RESPONSIVE HEADER
+   ===================================================== */
+
+@media (max-width: 1050px) {
+
+    #engineers .panel-heading {
+        grid-template-columns:
+            minmax(0, 1fr)
+            auto;
+    }
+
+    #engineers .panel-heading > div:first-child {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #engineers .panel-heading > .mg-add-button {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    #engineers .panel-heading > .search-field {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #engineers .panel-heading {
+        grid-template-columns: 1fr;
+    }
+
+    #engineers .panel-heading > div:first-child {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #engineers .panel-heading > .search-field {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #engineers .panel-heading > .mg-add-button {
+        grid-column: 1;
+        grid-row: 3;
+
+        width: 100%;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #models .provider-mark,
+    #engineers .search-field {
+        transition: none !important;
+    }
+
+    #models .model-card:hover .provider-mark {
+        transform: none;
+    }
+}
